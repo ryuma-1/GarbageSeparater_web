@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゴミ分別サイト</title>
+    <link rel="stylesheet" href="garbage_separater_web.css">
+</head>
+<body>
+    <header>
+        <h1>ゴミ分別サイト</h1>
+    </header>
+    <main>
+        <div class="content">
+            <h2>分別したいゴミの画像をアップロードして、ごみの判別、分別方法の検索が可能！</h2>
+            
+            <!-- 画像アップロード機能 -->
+            <div class="image-upload-section">
+                <h3>画像をアップロード</h3>
+                <p>ファイルを選択するか，ドラック&ドロップしてください</p>
+                <input  class="file-inputer"    id="fileInputer"  type="file" accept="image/*">
+                <button class="btn-separate"    id="separateBtn"  style="display:none;">ゴミを判別</button>
+                <div    class="image-preview"   id="imagePreview"></div>
+                <div    class="upload-status"   id="uploadStatus"></div>
+            </div>
+
+           <!-- 分別方法検索機能（地域選択フォームを統合） -->
+            <div class="way-search-section" id="waySearchSection" style="display:none;">
+                <h3>ごみサクを利用して，分別方法を検索しよう！</h3>
+                <h3>地域を指定</h3>
+                <form id="locationForm" style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 16px;">
+                    <label for="prefSelect">都道府県：</label>
+                    <select id="prefSelect" name="prefSelect">
+                        <option value="">都道府県を選択</option>
+                        <option value="北海道">北海道</option>
+                        <option value="岩手県">岩手県</option>
+                        <option value="宮城県">宮城県</option>
+                        <option value="秋田県">秋田県</option>
+                        <option value="福島県">福島県</option>
+                        <option value="茨城県">茨城県</option>
+                        <option value="栃木県">栃木県</option>
+                        <option value="埼玉県">埼玉県</option>
+                        <option value="千葉県">千葉県</option>
+                        <option value="東京都">東京都</option>
+                        <option value="神奈川県">神奈川県</option>
+                        <option value="新潟県">新潟県</option>
+                        <option value="富山県">富山県</option>
+                        <option value="石川県">石川県</option>
+                        <option value="山梨県">山梨県</option>
+                        <option value="長野県">長野県</option>
+                        <option value="岐阜県">岐阜県</option>
+                        <option value="静岡県">静岡県</option>
+                        <option value="愛知県">愛知県</option>
+                        <option value="三重県">三重県</option>
+                        <option value="滋賀県">滋賀県</option>
+                        <option value="京都府">京都府</option>
+                        <option value="大阪府">大阪府</option>
+                        <option value="兵庫県">兵庫県</option>
+                        <option value="奈良県">奈良県</option>
+                        <option value="島根県">島根県</option>
+                        <option value="岡山県">岡山県</option>
+                        <option value="広島県">広島県</option>
+                        <option value="山口県">山口県</option>
+                        <option value="徳島県">徳島県</option>
+                        <option value="香川県">香川県</option>
+                        <option value="愛媛県">愛媛県</option>
+                        <option value="高知県">高知県</option>
+                        <option value="福岡県">福岡県</option>
+                        <option value="長崎県">長崎県</option>
+                        <option value="熊本県">熊本県</option>
+                        <option value="宮崎県">宮崎県</option>
+                    </select>
+                    <label for="citySelect">市町村：</label>
+                    <select id="citySelect" name="citySelect" disabled>
+                        <option value="">市町村を選択</option>
+                    </select>
+                </form>
+                <button class="btn-way-search" id="waySearchBtn" style="display:none;">ごみサクで検索</button>
+            </div>
+
+
+            <!-- アプリ版への誘導セクション -->
+            <div class="app-promotion-section" style="margin: 32px 0; text-align: center;">
+                <h3 style="font-size: 2.2em; color: #fff; font-weight: bold; margin-bottom: 24px; letter-spacing: 2px;">
+                    アプリ版もご利用いただけます！
+                </h3>
+                <img src="img/separate.png" alt="分類画像" style="width:220px; border-radius:12px; box-shadow:0 2px 8px #aaa; margin-bottom:12px; margin-right:16px;">
+                <img src="img/calender.png" alt="カレンダー画像" style="width:220px; border-radius:12px; box-shadow:0 2px 8px #aaa; margin-bottom:12px; margin-left:16px;">
+                <div style="font-size: 1.2em; color: #fff; margin-top: 12px;">
+                    サイトで利用できる機能はもちろん！<br>
+                    アプリ版ではさらにカレンダー機能などの便利な機能が満載！
+                </div>
+                <div style="font-size: 1.3em; color: #007bff; margin-top: 18px; font-weight: bold;">
+                    <a href="https://www.gomisaku.jp/app/" target="_blank" style="text-decoration: none; color: #007bff; font-weight: bold;">ごみ分別アプリはこちら</a>
+                </div>
+            </div>
+        <style>
+        .app-promotion-section {
+            margin: 48px 0;
+            text-align: center;
+            background: linear-gradient(90deg, #a8e063 0%, #56ab2f 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 16px #b2dfdb55;
+            padding: 32px 0 32px 0;
+            border: 3px solid #388e3c;
+        }
+        </style
+            </div>
+        </div>
+    </main>
+
+    <!-- tensorflow.jsの読み込み -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.9/dist/tf-tflite.js"></script>
+
+    <!-- JavaScriptファイルを機能別に読み込み -->
+    <script src="separateRequesterToFront.js"></script>
+    <script src="garbageType.js"></script>
+    <script src="predicter.js"></script>
+    <script src="cnnModelAccessorIn6Class.js"></script>
+    <script src="toResultViewConverter.js"></script>
+    <script src="garbageSeparater.js"></script>
+    <script src="resultRepository.js"></script>
+    <script src="locationRepository.js"></script>
+    <script src="locationSelecter.js"></script>
+    <script src="imageFileRepository.js"></script>
+    <script src="imageUploader.js"></script>
+    <script src="resultDisplay.js"></script>
+    <script src="waySearcher.js"></script>
+    <script src="gomisakuUrl.js"></script>
+    <script src="animator.js"></script>
+    <script src="btn.js"></script>
+    <script src ="panel.js"></script>
+    <script src="main_frontend.js"></script>
+</body>
+</body>
+</html>
